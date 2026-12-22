@@ -86,6 +86,8 @@ footer{font-size:12.5px;color:var(--muted)}
 .gv .card .tl div{background:#fff;border:1px solid #d6dedb;border-radius:12px;padding:12px 14px;font-size:15px;color:#5b6b66}
 .gv .card .tl b{display:block;font-family:var(--f-display);font-size:34px;color:#14211d}
 .gv .card .tl .m{grid-column:span 2;border-color:#c8780a}.gv .card .tl .m b{color:#c8780a}
+.gv .card .ob{display:inline-block;margin-top:14px;background:#fff;color:#0f5f56;border-radius:99px;padding:10px 20px;font-family:var(--f-body);font-size:20px;font-weight:700}
+.gv .card .nt{margin:6px 18px 0;padding:10px 14px;border-radius:12px;background:#fbefd9;color:#9a5b00;font-size:16px;font-weight:600;text-align:center}
 .gv .ctl{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.15)}
 .gv .ctl i{display:block;height:100%;width:0;background:#f3b75a}
 .gv .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,34,31,.35);transition:opacity .2s}
@@ -133,14 +135,14 @@ footer{font-size:12.5px;color:var(--muted)}
   </section>
 
   <section class="guide" id="guide" aria-labelledby="gh">
-    <div class="hd"><h2 id="gh">How it works · 40-second guide</h2><button class="gbtn" type="button" id="gtxt" aria-expanded="false">Read as text</button></div>
-    <div class="gv" id="gv" tabindex="0" role="button" aria-label="Play the 40-second guide on how to earn your partner bonus">
+    <div class="hd"><h2 id="gh">How it works · 50-second guide</h2><button class="gbtn" type="button" id="gtxt" aria-expanded="false">Read as text</button></div>
+    <div class="gv" id="gv" tabindex="0" role="button" aria-label="Play the 50-second guide on how to earn your partner bonus">
       <div class="stg" id="gstg" aria-hidden="true">
         <div class="bg1"></div>
         <div class="sc" data-s="0" data-e="4.5">
           <div class="k" data-in=".2">My Equity School · Referral Partner</div>
           <div class="h" data-in=".5" style="top:150px;font-size:68px">Earn a bonus for every friend you bring</div>
-          <div class="p" data-in="1.2" style="top:400px">4 simple steps · 40 seconds</div>
+          <div class="p" data-in="1.2" style="top:400px">4 simple steps · 50 seconds</div>
           <div class="coin" data-pop="1.4" style="width:300px;height:300px;left:860px;top:210px"><span style="font-size:110px">₹</span></div>
         </div>
         <div class="sc" data-s="4.5" data-e="11">
@@ -194,6 +196,15 @@ footer{font-size:12.5px;color:var(--muted)}
             <div class="tl"><div>Friends referred<b>3</b></div><div>Started trading<b>2</b></div><div class="m">Partner bonus earned<b id="gcard">₹400</b></div></div>
             <div class="rw" data-in="1.6"><span>Friend 1</span><em class="ok">Trading</em></div><div class="rw" data-in="1.9"><span>Friend 2</span><em class="ok">Trading</em></div><div class="rw" data-in="2.2"><span>Friend 3</span><em>Account opened</em></div></div>
         </div>
+        <div class="sc" data-s="42" data-e="49">
+          <div class="k" data-in=".2">New to Angel One?</div>
+          <div class="h" data-in=".4">Tap “Open an account”</div>
+          <div class="p" data-in="1" style="top:300px">It opens your own account with My Equity School. For your bonus, friends still use your Refer &amp; Earn link.</div>
+          <div class="card" data-in=".6"><div class="cb">Namaste, Partner<div><span class="ob" data-pop="1.6">Open an account →</span></div></div>
+            <div class="ripple" data-tap="2.6" style="left:110px;top:66px"></div>
+            <div class="rw" data-in="3.2" style="margin-top:18px"><span>Mobile number</span><em class="ok">✓</em></div><div class="rw" data-in="3.7"><span>PAN &amp; KYC</span><em class="ok">✓</em></div><div class="rw" data-in="4.2"><span>Account opened</span><em class="ok">Ready</em></div>
+            <div class="nt" data-in="4.8">Not counted as your referral</div></div>
+        </div>
       </div>
       <div class="ctl"><i id="gbar"></i></div>
       <div class="play" id="gplay"><span></span></div>
@@ -205,6 +216,7 @@ footer{font-size:12.5px;color:var(--muted)}
       <li id="gt4">When they make their first trade, you earn your bonus.</li>
       <li id="gt5">Reach the milestone to earn an extra bonus.</li>
       <li>Track everything on this page. It updates every day.</li>
+      <li>New to Angel One? Tap “Open an account” at the top of this page to open your own account with My Equity School. Accounts opened this way are not counted as your referral.</li>
     </ol></div>
   </section>
 
@@ -272,7 +284,7 @@ $('gt5').textContent=`At ${every} ${traded?'trading ':''}referrals you get ${S.m
 $('gms').innerHTML=Array.from({length:every},()=>'<i></i>').join('');
 const msI=[...$('gms').children];
 const stg=$('gstg'),scs=[...stg.querySelectorAll('.sc')].map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,ins:[...el.querySelectorAll('[data-in]')],pops:[...el.querySelectorAll('[data-pop]')],taps:[...el.querySelectorAll('[data-tap]')]}));
-const T=42,cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
+const T=49,cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
 function render(t){
   for(const c of scs){
     const r=t-c.s,on=t>=c.s&&t<c.e,last=c===scs[scs.length-1];
