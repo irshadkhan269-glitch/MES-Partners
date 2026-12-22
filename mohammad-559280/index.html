@@ -23,6 +23,12 @@ h1{font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1.15;
 main.in{padding-block:22px 48px;display:grid;gap:18px}
 .open{justify-self:start;margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:var(--band);font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 .open:hover{background:#eef7f5}.open:focus-visible{outline:2px solid var(--band-ink);outline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.acts .open{margin-top:0}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 340px;min-width:0}
+.sl{display:flex;flex:1 1 230px;min-width:0;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 3px 3px 14px}
+.lk{flex:1;min-width:0;background:none;border:0;color:var(--band-ink);font:13px var(--f-mono);text-overflow:ellipsis;outline:none;padding:0}
+.sb{min-height:38px;padding:0 14px;border-radius:999px;border:0;background:var(--band-ink);color:var(--band);font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.sb.wa{background:#25d366;color:#06301a;min-height:44px}.sb:focus-visible,.lk:focus-visible{outline:2px solid var(--band-ink);outline-offset:2px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
 .tile .l{font-size:12px;color:var(--muted)}
@@ -124,7 +130,11 @@ footer{font-size:12.5px;color:var(--muted)}
   <div class="eyebrow">My Equity School · Referral Partner</div>
   <h1 id="hello">Your referrals</h1>
   <div class="sub">Partner since <span id="joined"></span> · <span class="code" id="pcode"></span></div>
-  <a class="open" href="https://angel-one.onelink.me/Wjgr/u5eoqlao?utm_source=WA_widget&amp;utm_medium=ITPRPLUS&amp;utm_campaign=advisory" target="_blank" rel="noopener">Open an account <span aria-hidden="true">→</span></a>
+  <div class="acts">
+    <a class="open" href="https://angel-one.onelink.me/Wjgr/u5eoqlao?utm_source=WA_widget&amp;utm_medium=ITPRPLUS&amp;utm_campaign=advisory" target="_blank" rel="noopener">Open an account <span aria-hidden="true">→</span></a>
+    <div class="share" aria-label="Share the account-opening link"><div class="sl"><input class="lk" id="olink" readonly aria-label="Account-opening link" value="https://angel-one.onelink.me/Wjgr/u5eoqlao?utm_source=WA_widget&amp;utm_medium=ITPRPLUS&amp;utm_campaign=advisory"><button type="button" class="sb" id="ocopy">Copy link</button></div><a class="sb wa" href="https://wa.me/?text=Open%20your%20Angel%20One%20account%20with%20My%20Equity%20School%3A%20https%3A%2F%2Fangel-one.onelink.me%2FWjgr%2Fu5eoqlao%3Futm_source%3DWA_widget%26utm_medium%3DITPRPLUS%26utm_campaign%3Dadvisory" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+  </div>
+  <script>(function(){var b=document.getElementById('ocopy'),i=document.getElementById('olink');if(!b||!i)return;function done(t){b.textContent=t;setTimeout(function(){b.textContent='Copy link'},2200)}b.addEventListener('click',function(){var v=i.value;function fb(){try{i.focus();i.select();i.setSelectionRange(0,v.length);done(document.execCommand('copy')?'Copied ✓':'Press and hold to copy')}catch(e){done('Press and hold to copy')}}try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){done('Copied ✓')},fb)}else fb()}catch(e){fb()}})})()</script>
 </div></div>
 
 <main class="in">
