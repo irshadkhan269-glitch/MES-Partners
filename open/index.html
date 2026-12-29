@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open your Angel One account · My Equity School</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f3f5f4;--surface:#fff;--ink:#14211d;--muted:#5b6b66;--line:#d6dedb;--band:#0f5f56;--band-ink:#f2faf8;--err:#b3261e;
+--f-display:"Familjen Grotesk",ui-sans-serif,system-ui,sans-serif;--f-body:"Public Sans",ui-sans-serif,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1514;--surface:#161e1c;--ink:#e6eeeb;--muted:#9aaca6;--line:#2a3633;--band:#123e39;--band-ink:#e6f5f2;--err:#ff8a80;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body)}
+.band{background:var(--band);color:var(--band-ink)}
+.in{max-width:520px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.band .in{padding-block:30px 28px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 6px}
+h1{font-family:var(--f-display);font-size:29px;line-height:1.15;margin:0;text-wrap:balance}
+.lead{margin:10px 0 0;opacity:.9}
+main.in{padding-block:22px 40px}
+form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input{font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:50px;padding:0 14px;width:100%}
+input:focus-visible{outline:2px solid var(--band);outline-offset:1px;border-color:var(--band)}
+.ph{display:flex;align-items:center;gap:8px}.ph span{font-weight:600;color:var(--muted)}
+.hint{font-weight:400;font-size:13px;color:var(--muted)}
+.err{color:var(--err);font-size:14px;font-weight:500;min-height:1em;margin:0}
+button{font:inherit;font-weight:700;font-size:17px;min-height:52px;border:0;border-radius:999px;background:var(--band);color:var(--band-ink);cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.small{font-size:13px;color:var(--muted);margin:14px 4px 0}
+ol{margin:18px 4px 0;padding-left:20px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="band"><div class="in">
+  <p class="eyebrow">My Equity School · Angel One</p>
+  <h1 id="h">Open your Angel One account</h1>
+  <p class="lead" id="lead">Open your account with support from My Equity School. Keep your PAN and Aadhaar ready.</p>
+</div></div>
+<main class="in">
+  <form id="f" novalidate>
+    <label for="n">Your name
+      <input id="n" name="n" autocomplete="name" required maxlength="80">
+    </label>
+    <label for="m">Mobile number <span class="hint">Use the number you'll open the account with</span>
+      <span class="ph"><span>+91</span><input id="m" name="m" type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="14"></span>
+    </label>
+    <p class="err" id="e" role="alert"></p>
+    <button id="b" type="submit">Continue to Angel One →</button>
+  </form>
+  <p class="small">We share your name and mobile number only with My Equity School so we can help you finish your account opening.</p>
+  <ol>
+    <li>Enter your name and mobile number.</li>
+    <li>Angel One opens. Sign up with the same mobile number.</li>
+    <li>Complete PAN, Aadhaar and your selfie.</li>
+  </ol>
+</main>
+<script>
+(function(){
+var DEST='https://angel-one.onelink.me/Wjgr/u5eoqlao?utm_source=WA_widget&utm_medium=ITPRPLUS&utm_campaign=advisory';
+var API='https://script.google.com/macros/s/AKfycbyX4elnC6CQyfMAU6YOixfMN3qUXGDJBPJgCigqdL2-Vl2hulm8BYCKdzKZCHwzUMYvtw/exec';
+var p=(new URLSearchParams(location.search).get('p')||'').toLowerCase();
+if(!/^[a-z]+-[0-9a-f]{6}$/.test(p))p='';
+if(p){var nm=p.split('-')[0];nm=nm.charAt(0).toUpperCase()+nm.slice(1);
+  document.getElementById('h').textContent=nm+' invited you to open an Angel One account';}
+var f=document.getElementById('f'),e=document.getElementById('e'),b=document.getElementById('b');
+var gone=false;function go(){if(!gone){gone=true;location.href=DEST}}
+f.addEventListener('submit',function(ev){
+  ev.preventDefault();e.textContent='';
+  var n=document.getElementById('n').value.trim(),m=document.getElementById('m').value.replace(/\D/g,'');
+  if(m.length===12&&m.indexOf('91')===0)m=m.slice(2);
+  if(m.length===11&&m.charAt(0)==='0')m=m.slice(1);
+  if(n.length<2){e.textContent='Please enter your name.';document.getElementById('n').focus();return}
+  if(!/^[6-9]\d{9}$/.test(m)){e.textContent='Please enter a 10-digit mobile number.';document.getElementById('m').focus();return}
+  if(!p){go();return}
+  b.disabled=true;b.textContent='Opening Angel One…';
+  var body=new URLSearchParams({p:p,n:n,m:m});
+  try{
+    if(navigator.sendBeacon&&navigator.sendBeacon(API,body)){setTimeout(go,400);return}
+  }catch(x){}
+  try{fetch(API,{method:'POST',mode:'no-cors',body:body,keepalive:true}).then(go,go)}catch(x){go()}
+  setTimeout(go,3500);
+});
+})();
+</script>
+</body>
+</html>
